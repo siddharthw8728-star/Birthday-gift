@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday Shrutii 🎉</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+
+    body{
+      margin:0;
+      padding:0;
+      overflow:hidden;
+      background:linear-gradient(135deg,#f8b4c4,#fbcfe8);
+      font-family:sans-serif;
+    }
+
+    /* Floating Balloons */
+    .balloon{
+      position:absolute;
+      bottom:-120px;
+      width:60px;
+      height:75px;
+      border-radius:50%;
+      animation:float 10s linear infinite;
+      opacity:0.85;
+      box-shadow:0 0 20px rgba(255,255,255,0.5);
+    }
+
+    .balloon::after{
+      content:"";
+      position:absolute;
+      width:2px;
+      height:55px;
+      background:white;
+      left:50%;
+      top:75px;
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0);
+        opacity:0;
+      }
+
+      10%{
+        opacity:0.85;
+      }
+
+      100%{
+        transform:translateY(-120vh);
+        opacity:0;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body class="min-h-screen flex items-center justify-center px-4 relative">
+
+  <!-- Floating Balloons -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+
+    <div class="balloon left-[10%] bg-pink-400"></div>
+
+    <div class="balloon left-[25%] bg-purple-400"
+      style="animation-delay:2s;"></div>
+
+    <div class="balloon left-[45%] bg-yellow-300"
+      style="animation-delay:4s;"></div>
+
+    <div class="balloon left-[65%] bg-blue-400"
+      style="animation-delay:1s;"></div>
+
+    <div class="balloon left-[85%] bg-red-400"
+      style="animation-delay:3s;"></div>
+
+  </div>
+
+  <!-- Birthday Card -->
+  <div class="bg-white/90 shadow-2xl rounded-[35px] p-6 sm:p-8 max-w-md w-full text-center relative z-10 overflow-hidden">
+
+    <!-- Heading -->
+    <h1
+      class="text-2xl sm:text-3xl leading-relaxed mb-4 break-words"
+      style="font-family:'Pacifico', cursive; color:#c026d3;"
+    >
+      🎂 Happy Birthday Shrutii 🎉
+    </h1>
+
+    <!-- Party Emoji -->
+    <div class="text-5xl mb-4">
+      🎉
+    </div>
+
+    <!-- Message -->
+    <p class="text-base sm:text-lg text-gray-700 mb-6 leading-relaxed">
+      Wishing you a day filled with love,
+      laughter, happiness and unforgettable memories ✨
+    </p>
+
+    <!-- Emojis -->
+    <div class="text-5xl sm:text-6xl mb-6">
+      🎈🎁🎊
+    </div>
+
+    <!-- Quote -->
+    <p class="text-gray-600 italic text-sm sm:text-base mb-6">
+      "Thank you for being such a wonderful person 🌸"
+    </p>
+
+    <!-- Button -->
+    <button
+      onclick="celebrate()"
+      class="px-6 py-3 bg-pink-500 text-white rounded-2xl shadow-lg hover:bg-pink-600 transition duration-300 w-full sm:w-auto text-lg"
+    >
+      Click for Surprise 🎊
+    </button>
+
+    <!-- Surprise Text -->
+    <p
+      id="surprise"
+      class="mt-6 text-xl font-semibold text-purple-600 hidden"
+    >
+      Shrutii, you are truly special 💖
+    </p>
+
+  </div>
+
+  <script>
+
+    function celebrate(){
+
+      document
+        .getElementById('surprise')
+        .classList.remove('hidden');
+
+      confetti({
+        particleCount:180,
+        spread:90,
+        origin:{ y:0.6 }
+      });
+
+      setTimeout(() => {
+
+        confetti({
+          particleCount:120,
+          spread:120,
+          origin:{ x:0.1 }
+        });
+
+        confetti({
+          particleCount:120,
+          spread:120,
+          origin:{ x:0.9 }
+        });
+
+      },300);
+    }
+
+  </script>
+
+</body>
+</html>
